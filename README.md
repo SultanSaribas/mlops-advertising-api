@@ -82,13 +82,13 @@ The FastAPI app is containerized using Docker.
 ### 🔨 Build the Docker Image
 
 ```bash
-docker build -t advertising-fastapi-app .
+docker build -t advertising-prediction:1.0 .
 ```
 
 ### ▶️ Run the Container
 
 ```bash
-docker run -d -p 8000:8000 advertising-fastapi-app
+docker run --rm --name ml-prediction -p 8000:8000 -d advertising-prediction:1.0
 ```
 
 Access API at:  
@@ -109,7 +109,7 @@ Terraform is used to automate the deployment process:
 ```bash
 cd terraform
 terraform init
-terraform apply
+terraform apply  # confirm with 'yes' when prompted
 ```
 
 After deployment, open:  
